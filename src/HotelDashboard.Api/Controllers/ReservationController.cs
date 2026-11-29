@@ -1,6 +1,7 @@
 using HotelDashboard.Application.UseCases.Reservation;
 using HotelDashboard.Communication.Requests;
 using HotelDashboard.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelDashboard.Api.Controllers;
@@ -17,6 +18,7 @@ public class ReservationController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     [ProducesResponseType(typeof(ReservationResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
@@ -27,6 +29,7 @@ public class ReservationController : ControllerBase
     }
 
     [HttpPut("{id:guid}")]
+    [Authorize]
     [ProducesResponseType(typeof(ReservationResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
@@ -37,6 +40,7 @@ public class ReservationController : ControllerBase
     }
 
     [HttpPatch("{id:guid}/status")]
+    [Authorize]
     [ProducesResponseType(typeof(ReservationStatusResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
@@ -47,6 +51,7 @@ public class ReservationController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
+    [Authorize]
     [ProducesResponseType(typeof(ReservationResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetById(Guid id)
@@ -56,6 +61,7 @@ public class ReservationController : ControllerBase
     }
 
     [HttpGet("guest/{idGuest:guid}")]
+    [Authorize]
     [ProducesResponseType(typeof(List<ReservationResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetByIdGuest(Guid idGuest)
@@ -65,6 +71,7 @@ public class ReservationController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize]
     [ProducesResponseType(typeof(List<ReservationResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetAll()

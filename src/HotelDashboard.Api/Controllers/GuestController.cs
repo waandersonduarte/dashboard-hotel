@@ -1,6 +1,7 @@
 using HotelDashboard.Application.UseCases.Guest;
 using HotelDashboard.Communication.Requests;
 using HotelDashboard.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelDashboard.Api.Controllers;
@@ -17,6 +18,7 @@ public class GuestController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     [ProducesResponseType(typeof(GuestResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> Register([FromBody] GuestRequest request)
@@ -26,6 +28,7 @@ public class GuestController : ControllerBase
     }
 
     [HttpGet("{cpf}")]
+    [Authorize]
     [ProducesResponseType(typeof(GuestResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetByCpf(string cpf)
@@ -35,6 +38,7 @@ public class GuestController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize]
     [ProducesResponseType(typeof(GuestResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetAll()
@@ -44,6 +48,7 @@ public class GuestController : ControllerBase
     }
 
     [HttpDelete("{cpf}")]
+    [Authorize]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteByCpf(string cpf)

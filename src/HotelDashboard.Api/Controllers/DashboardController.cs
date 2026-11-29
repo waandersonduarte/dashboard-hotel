@@ -1,5 +1,6 @@
 using HotelDashboard.Application.UseCases.Dashboard;
 using HotelDashboard.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelDashboard.Api.Controllers;
@@ -15,6 +16,7 @@ public class DashboardController : ControllerBase
     }
 
     [HttpGet("summary")]
+    [Authorize]
     [ProducesResponseType(typeof(DashboardSummaryResponse), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetSummary()
     {

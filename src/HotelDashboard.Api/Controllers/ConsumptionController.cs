@@ -1,6 +1,7 @@
 using HotelDashboard.Application.UseCases.Consumption;
 using HotelDashboard.Communication.Requests;
 using HotelDashboard.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelDashboard.Api.Controllers;
@@ -17,6 +18,7 @@ public class ConsumptionController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     [ProducesResponseType(typeof(ConsumptionResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
@@ -27,6 +29,7 @@ public class ConsumptionController : ControllerBase
     }
 
     [HttpGet("{idAccount}")]
+    [Authorize]
     [ProducesResponseType(typeof(List<ConsumptionResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetByIdAccountAsync(Guid idAccount)

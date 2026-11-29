@@ -1,6 +1,7 @@
 using HotelDashboard.Application.UseCases.Payment;
 using HotelDashboard.Communication.Requests;
 using HotelDashboard.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelDashboard.Api.Controllers;
@@ -17,6 +18,7 @@ public class PaymentController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     [ProducesResponseType(typeof(PaymentResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
@@ -27,6 +29,7 @@ public class PaymentController : ControllerBase
     }
 
     [HttpGet("pending-charges")]
+    [Authorize]
     [ProducesResponseType(typeof(ChargePendingResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetChargePending([FromQuery] GetPendingChargesRequest request)
