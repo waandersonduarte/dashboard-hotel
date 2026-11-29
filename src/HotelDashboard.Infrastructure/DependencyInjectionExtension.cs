@@ -21,6 +21,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IConsumptionRepository, ConsumptionRepository>();
         services.AddScoped<IChargeRepository, ChargeRepository>();
         services.AddScoped<ICheckoutRepository, CheckoutRepository>();
+        services.AddScoped<IDashboardReadOnlyRepository, DashboardReadOnlyRepository>();
 
         services.AddDbContext<HotelDashboardDbContext>(options =>
         {

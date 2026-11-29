@@ -3,6 +3,7 @@ using HotelDashboard.Application.Services.Reservations;
 using HotelDashboard.Application.UseCases.Checkin;
 using HotelDashboard.Application.UseCases.Checkout;
 using HotelDashboard.Application.UseCases.Consumption;
+using HotelDashboard.Application.UseCases.Dashboard;
 using HotelDashboard.Application.UseCases.Guest;
 using HotelDashboard.Application.UseCases.Payment;
 using HotelDashboard.Application.UseCases.Reservation;
@@ -24,5 +25,6 @@ public static class DependencyInjectionExtension
         services.AddScoped<IChargeService, ChargeService>();
         services.AddScoped<IReservationConfirmationService, ReservationConfirmationService>();
         services.AddScoped<ICheckoutUseCase, CheckoutUseCase>();
+        services.AddScoped<IDashboardSummaryUseCase, DashboardSummaryUseCase>();
     }
 }
