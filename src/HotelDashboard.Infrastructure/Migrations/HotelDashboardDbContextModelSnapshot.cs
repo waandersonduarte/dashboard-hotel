@@ -376,6 +376,37 @@ namespace HotelDashboard.Infrastructure.Migrations
                     b.ToTable("room", (string)null);
                 });
 
+            modelBuilder.Entity("HotelDashboard.Domain.Entities.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("bit")
+                        .HasColumnName("active");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("email");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("name");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("password");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("user", (string)null);
+                });
+
             modelBuilder.Entity("HotelDashboard.Domain.Entities.Account", b =>
                 {
                     b.HasOne("HotelDashboard.Domain.Entities.Checkin", "Checkin")
