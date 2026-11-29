@@ -1,6 +1,7 @@
 using HotelDashboard.Application.UseCases.Room;
 using HotelDashboard.Communication.Requests;
 using HotelDashboard.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelDashboard.Api.Controllers;
@@ -17,6 +18,7 @@ public class RoomController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     [ProducesResponseType(typeof(RoomResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> SalvarAsync([FromBody] RoomRequest request)
@@ -26,6 +28,7 @@ public class RoomController : ControllerBase
     }
 
     [HttpPatch("{id:guid}/status")]
+    [Authorize]
     [ProducesResponseType(typeof(RoomStatusResponse), StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status400BadRequest)]
@@ -36,6 +39,7 @@ public class RoomController : ControllerBase
     }
 
     [HttpGet("{number}")]
+    [Authorize]
     [ProducesResponseType(typeof(GuestResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetByNumberRoom(string number)
@@ -45,6 +49,7 @@ public class RoomController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize]
     [ProducesResponseType(typeof(GuestResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetAll()
