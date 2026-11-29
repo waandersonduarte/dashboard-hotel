@@ -17,6 +17,7 @@ internal class HotelDashboardDbContext : DbContext
     public DbSet<Charge> Charges { get; set; }
     public DbSet<PaymentAllocation> PaymentAllocations { get; set; }
     public DbSet<Checkout> Checkouts { get; set; }
+    public DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
